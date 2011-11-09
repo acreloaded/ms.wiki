@@ -10,7 +10,15 @@ Mandatory
 * /cube - requested by the clients, must comply with:
     * current_version <AC_VERSION> <PROTOCOL_VERSION>
     * if unsure, use "current_version 1 1"
+* /connect/<ip>/<guid>/<nick>
+* /reg(ister)/<proto>/<port>
 
+Auth (optional, but desirable)
+---
+* /auth/<id>
+* /auth/<id>/<answer>
 
 Optional
 ---
+* /json
+* /bans
