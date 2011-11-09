@@ -25,6 +25,12 @@ You should use URL rewrites (such as .htaccess/apache ones)
     * perform an optional socket check
 	* a human-readable reponse that does not start with the control character "*" should be returned
 
+## Auth 2.0 (draft) ##
+* /a2r/\<id\>/\<user\>
+    * request an auth for a specific user key
+* /a2p/\<id\>/\<answer\>
+    * answer an auth
+
 ## Auth (optional, yet desirable) ##
 * /auth/\<id\>
 	* *f\<id\> if the auth request cannot be allowed
