@@ -8,17 +8,39 @@ You should use URL rewrites (such as .htaccess/apache ones)
 Mandatory
 ---
 * /cube - requested by the clients, must comply with:
-    * current_version <AC_VERSION> <PROTOCOL_VERSION>
-    * if unsure, use "current_version 1 1"
-* /connect/<ip>/<guid>/<nick>
-* /reg(ister)/<proto>/<port>
+	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
+	* if unsure, use "current_version 1 1"
+	* addserver \<ip\> \<port\>
+	* \<port\> can be omitted if it is the default port
+* /connect/\<ip\>/\<guid\>/\<nick\>
+	* ip is the unsigned decimal form of the client's IP
+	* guid is the reported GUID of the client (untrustable)
+	* nick is the base64 encoded nickname of the connecting client
+	* your response must be as follows:
+		* *bi - blacklisted IP, also not whitelisted
+		* *bI - IP does not match nickname whitelist
+		* *bp - the nickname requires auth
+		* *bn - the nickname is not permitted
+		* ***a - no matches, usual response**
+		* *bw - the nickname is whitelisted
+* /reg(ister)/\<proto\>/\<port\>
+    * perform an optional socket check
+	* a human-readable reponse that does not start with the control character "*" should be returned
 
 Auth (optional, but desirable)
 ---
-* /auth/<id>
-* /auth/<id>/<answer>
+* /auth/\<id\>
+	* *f\<id\> if the auth request cannot be allowed
+	* *c|\<nonce\> the nonce to send back to the client
+* /auth/\<id\>/\<answer\>
+	* *f\<id\> if processing somehow failed
+	* *d\<id\> if the authentication does not match
+	* *s\<id\>|\<priv\>\<name\> - auth suceeded where \<priv\> is only one "char", and name is a string at least one "char"
 
 Optional
 ---
 * /json
+    * a json response, PHP can send this
+	* example: [{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}]
 * /bans
+    * page listing bans, or something to do with bans
