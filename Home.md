@@ -1,12 +1,10 @@
-AssaultCube Reloaded Master-Server Specs
-===
+# AssaultCube Reloaded Master-Server Specs #
 Thank you for your interest in the AssaultCube Special Edition Master-Server.
 Due to some privacy sensitive data (such as admin passwords), the master-server source code is not available to be maintained. Instead, some samples, and specifications will be made available.
 
 You should use URL rewrites (such as .htaccess/apache ones)
 
-Mandatory
----
+## Mandatory ##
 * /cube - requested by the clients, must comply with:
 	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
 	* if unsure, use "current_version 1 1"
@@ -27,19 +25,17 @@ Mandatory
     * perform an optional socket check
 	* a human-readable reponse that does not start with the control character "*" should be returned
 
-Auth (optional, but desirable)
----
+## Auth (optional, yet desirable) ##
 * /auth/\<id\>
 	* *f\<id\> if the auth request cannot be allowed
 	* *c|\<nonce\> the nonce to send back to the client
 * /auth/\<id\>/\<answer\>
-	* the \<answer\> should match ~ sha1( (\<nonce\> as a string) + ":" + (the preshared-key)) ~
+	* the \<answer\> should match { sha1( (\<nonce\> as a string) + ":" + (the preshared-key)) } as a 40-char hexadecimal string
 	* *f\<id\> if processing somehow failed
 	* *d\<id\> if the authentication does not match
 	* *s\<id\>|\<priv\>\<name\> - auth suceeded where \<priv\> is only one "char", and name is a string at least one "char"
 
-Optional
----
+## Optional ##
 * /json
     * a json response, PHP can send this
 	* example: [{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}]
