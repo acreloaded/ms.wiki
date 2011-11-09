@@ -1,4 +1,4 @@
-AssaultCube Reloaded MS Specs
+AssaultCube Reloaded Master-Server Specs
 ===
 Thank you for your interest in the AssaultCube Special Edition Master-Server.
 Due to some privacy sensitive data (such as admin passwords), the master-server source code is not available to be maintained. Instead, some samples, and specifications will be made available.
@@ -33,6 +33,7 @@ Auth (optional, but desirable)
 	* *f\<id\> if the auth request cannot be allowed
 	* *c|\<nonce\> the nonce to send back to the client
 * /auth/\<id\>/\<answer\>
+	* the \<answer\> should match ~ sha1( (\<nonce\> as a string) + ":" + (the preshared-key)) ~
 	* *f\<id\> if processing somehow failed
 	* *d\<id\> if the authentication does not match
 	* *s\<id\>|\<priv\>\<name\> - auth suceeded where \<priv\> is only one "char", and name is a string at least one "char"
