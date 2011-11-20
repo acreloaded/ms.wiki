@@ -25,21 +25,18 @@ You should use URL rewrites (such as .htaccess/apache ones)
     * perform an optional socket check
 	* a human-readable reponse that does not start with the control character "*" should be returned
 
-## Auth 2.0 (draft) ##
+## Auth 2.0 (optional, yet desirable) ##
+* Auth responses no longer have to return ids
 * /a2r/\<id\>/\<user\>
     * request an auth for a specific user key
+    * *f if auth request is disallowed
+    * *c\<nonce\> to use a random [or psuedorandom number] for improved security
 * /a2p/\<id\>/\<answer\>
     * answer an auth
-
-## Auth (optional, yet desirable) ##
-* /auth/\<id\>
-	* *f\<id\> if the auth request cannot be allowed
-	* *c|\<nonce\> the nonce to send back to the client
-* /auth/\<id\>/\<answer\>
-	* the \<answer\> should match { sha1( (\<nonce\> as a string) + ":" + (the preshared-key)) } as a 40-char hexadecimal string
-	* *f\<id\> if processing somehow failed
-	* *d\<id\> if the authentication does not match
-	* *s\<id\>|\<priv\>\<name\> - auth suceeded where \<priv\> is only one "char", and name is a string at least one "char"
+    * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "@" + \<nonce\> as a string) }
+    * *f if processing somehow failed
+    * *d if authentication does not match (will disconnect client)
+    * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
 
 ## Optional ##
 * /json
@@ -47,3 +44,16 @@ You should use URL rewrites (such as .htaccess/apache ones)
 	* example: [{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}]
 * /bans
     * page listing bans, or something to do with bans
+* /admin
+    * an admin panel is highly recommended!
+
+### Deprecated ###
+#### Auth 1.1 ####
+* /auth/\<id\>
+	* *f\<id\> if the auth request cannot be allowed
+	* *c\<id\>|\<nonce\> the nonce to send back to the client
+* /auth/\<id\>/\<answer\>
+	* the \<answer\> should match { sha1( (\<nonce\> as a string) + ":" + (the preshared-key)) } as a 40-char hexadecimal string
+	* *f\<id\> if processing somehow failed
+	* *d\<id\> if the authentication does not match
+	* *s\<id\>|\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char", and name is a string at least one "char"
