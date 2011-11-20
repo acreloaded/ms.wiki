@@ -29,7 +29,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 * Auth responses no longer have to return ids
 * /a2r/\<id\>/\<user\>
     * request an auth for a specific user key
-    * *f if auth request is disallowed
+    * *f if auth request is disallowed, or no user match
     * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
 * /a2p/\<id\>/\<answer\>
     * answer an auth
