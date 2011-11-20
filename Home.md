@@ -34,7 +34,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 * /a2p/\<id\>/\<answer\>
     * answer an auth
     * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "@" + \<nonce\> as a string) }
-    * *f if processing somehow failed
+    * *f if an error occurs
     * *d if authentication does not match (will disconnect client)
     * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
 
