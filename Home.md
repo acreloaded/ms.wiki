@@ -30,7 +30,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 * /a2r/\<id\>/\<user\>
     * request an auth for a specific user key
     * *f if auth request is disallowed
-    * *c\<nonce\> to use a random [or psuedorandom number] for improved security
+    * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
 * /a2p/\<id\>/\<answer\>
     * answer an auth
     * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "@" + \<nonce\> as a string) }
@@ -41,7 +41,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 ## Optional ##
 * /json
     * a json response, PHP can send this
-	* example: [{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}]
+	* example: \[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}\]
 * /bans
     * page listing bans, or something to do with bans
 * /admin
