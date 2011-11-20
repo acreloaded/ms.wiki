@@ -44,8 +44,8 @@ You should use URL rewrites (such as .htaccess/apache ones)
 	* example: \[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}\]
 * /bans
     * page listing bans, or something to do with bans
-* /admin
-    * an admin panel is highly recommended!
+* /admin or /panel
+    * an admin panel is highly recommended, for both admins and deban users!
 
 ### Deprecated ###
 #### Auth 1.1 ####
