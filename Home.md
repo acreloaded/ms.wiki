@@ -31,11 +31,11 @@ You should use URL rewrites (such as .htaccess/apache ones)
 		* *bw - the nickname is whitelisted
 ### Auth 2.0 - Authority Authentication ###
 * Always return *f to ignore this feature!
-* /a2r/\<id\>/\<user\>
+* /a2r/\<port\>/\<id\>/\<user\>
     * request an auth for a specific user key
     * *f if auth request is disallowed, or no user match
     * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
-* /a2v/\<id\>/\<answer\>
+* /a2v/\<port\>/\<id\>/\<answer\>
     * verify the answer to an auth request
     * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "@" + \<nonce\> as a string) }
     * *f if an error occurs
