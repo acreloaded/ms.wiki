@@ -10,6 +10,14 @@ You should use URL rewrites (such as .htaccess/apache ones)
 	* if unsure, use "current_version 1 1"
 	* addserver \<ip\> \<port\>
 	* \<port\> can be omitted if it is the default port
+* /reg(ister)/\<proto\>/\<port\>
+    * perform an optional socket check
+	* a human-readable reponse that does not start with the control character "*" should be returned
+
+## Auth (partially optional, yet desirable) ##
+* Auth responses no longer have to return ids
+### Auth 1.2 - Connection checks ###
+* Always return *a to ignore this feature!
 * /connect/\<ip\>/\<guid\>/\<nick\>
 	* ip is the unsigned decimal form of the client's IP
 	* guid is the reported GUID of the client (untrustable)
@@ -21,12 +29,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 		* *bn - the nickname is not permitted
 		* ***a - no matches, usual response**
 		* *bw - the nickname is whitelisted
-* /reg(ister)/\<proto\>/\<port\>
-    * perform an optional socket check
-	* a human-readable reponse that does not start with the control character "*" should be returned
-
-## Auth 2.0 (partially optional, yet desirable) ##
-* Auth responses no longer have to return ids
+### Auth 2.0 - Authority Authentication ###
 * Always return *f to ignore this feature!
 * /a2r/\<id\>/\<user\>
     * request an auth for a specific user key
