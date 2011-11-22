@@ -4,7 +4,7 @@ Due to some privacy sensitive data (such as admin passwords), the master-server 
 
 You should use URL rewrites (such as .htaccess/apache ones)
 
-## Mandatory ##
+## Mandatory - it just isn't a master-server without these ##
 * /cube - requested by the clients, must comply with:
 	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
 	* if unsure, use "current_version 1 1"
@@ -39,7 +39,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
     * *d if authentication does not match (will disconnect client)
     * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
 
-## Optional ##
+## Optional (recommendations) ##
 * /json
     * a json response, PHP can send this
 	* example: \[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}\]
@@ -48,7 +48,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 * /admin or /panel
     * an admin panel is highly recommended, for both admins and deban users!
 
-### Deprecated ###
+### Deprecated (probably don't want to use) ###
 #### Auth 1.1 ####
 * /auth/\<id\>
 	* *f\<id\> if the auth request cannot be allowed
