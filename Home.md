@@ -37,7 +37,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
     * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
 * /a2v/\<port\>/\<id\>/\<answer\>
     * verify the answer to an auth request
-    * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "@" + \<nonce\> as a string) }
+    * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "!" + \<nonce\> as a string) }
     * *f if an error occurs
     * *d if authentication does not match (will disconnect client)
     * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
