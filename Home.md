@@ -53,6 +53,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 
 ### Deprecated (probably don't want to use) ###
 #### Auth 1.1 ####
+* If wanted, you can make /auth/([0-9]+) return *f$1 to support old servers
 * /auth/\<id\>
 	* *f\<id\> if the auth request cannot be allowed
 	* *c\<id\>|\<nonce\> the nonce to send back to the client
