@@ -24,6 +24,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 	* nick is the base64 encoded nickname of the connecting client
 	* your response must be as follows:
 		* *bi - blacklisted IP, also not whitelisted
+		* *bc - registered clan tag, not whitelisted
 		* *bI - IP does not match nickname whitelist
 		* *bp - the nickname requires auth
 		* *bn - the nickname is not permitted
