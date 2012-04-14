@@ -32,7 +32,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 		* *bw - the nickname is whitelisted
 ### Auth 1.2.1 - Connection check extension ###
 * Your master-server may also respond with *bm to indicate that the client is muted and shall not be allowed to use the text chat)
-* *bm is an extension of *a, which means that everything else should overrule *bm, except for *a, assuming that *bw bypasses the muting
+* \*bm is an extension of \*a, which means that everything else should overrule *bm, except for *a, assuming that *bw bypasses the muting
 ### Auth 2.0 - Authority Authentication ###
 * Always return *f to ignore this feature!
 * /a2r/\<port\>/\<id\>/\<user\>
