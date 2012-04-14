@@ -1,5 +1,5 @@
 # AssaultCube Reloaded Master-Server Specs #
-Thank you for your interest in the AssaultCube Special Edition Master-Server.
+Thank you for your interest in the AssaultCube Reloaded Master-Server.
 Due to some privacy sensitive data (such as admin passwords), the master-server source code is not available to be maintained. Instead, some former samples, and specifications are available.
 
 You should use URL rewrites (such as .htaccess/apache ones)
@@ -30,6 +30,8 @@ You should use URL rewrites (such as .htaccess/apache ones)
 		* *bn - the nickname is not permitted
 		* ***a - no matches, usual response**
 		* *bw - the nickname is whitelisted
+### Auth 1.2.1 - Connection check extension ###
+* Your master-server may also respond with *bm to indicate that the client is muted and shall not be allowed to use the text chat)
 ### Auth 2.0 - Authority Authentication ###
 * Always return *f to ignore this feature!
 * /a2r/\<port\>/\<id\>/\<user\>
