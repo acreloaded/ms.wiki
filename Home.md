@@ -5,17 +5,57 @@ Due to some privacy sensitive data (such as admin passwords), the master-server 
 You should use URL rewrites (such as .htaccess/apache ones)
 
 ## Mandatory - it just isn't a master-server without these ##
+* /cube/(update|list|version)
+	* Provide the below, but
+		* If update, do not send current_version
+		* If list, send as is
+		* If version, do not send server IPs
 * /cube - requested by the clients, must comply with:
 	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
 	* if unsure, use "current_version 1 1"
 	* addserver \<ip\> \<port\>
 	* \<port\> can be omitted if it is the default port
-* /reg(ister)/\<proto\>/\<port\>
+* /reg(ister)/:proto/:port
     * perform an optional socket check
 	* a human-readable reponse that does not start with the control character "*" should be returned
 
 ## Auth (partially optional, yet desirable) ##
 * Auth responses no longer have to return ids
+
+### Auth 1.2.2 - Connection checks ###
+* Always return *a to ignore this feature!
+* /connect/:ip/:guid
+	* :ip is the unsigned decimal form of the client's IP
+	* :guid is the reported decimal GUID of the client (untrustable)
+	* your response must be as follows:
+		* *bw - whitelisted IP
+		* *bi - blacklisted IP, but also not whitelisted
+		* ***a - no matches, usual response**
+
+### Auth 2.0 - Authority Authentication ###
+* Always return *f to ignore this feature!
+* /a2r/:port/:id/:user
+    * request an auth for a specific user key
+    * *f if auth request is disallowed, or no user match
+    * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
+* /a2v/:port/:id/:answer
+    * verify the answer to an auth request
+    * :answer should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "!" + \<nonce\> as a string) }
+    * *f if an error occurs
+    * *d if authentication does not match (will disconnect client)
+    * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
+
+## Optional (recommendations) ##
+* /json
+    * a json response, PHP can send this
+	* example: \[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}\]
+* /bans
+    * page listing bans, or something to do with bans
+* /admin or /panel
+    * an admin panel is highly recommended, for both admins and deban users!
+
+### Deprecated (probably don't want to use) ###
+
 ### Auth 1.2 - Connection checks ###
 * Always return *a to ignore this feature!
 * /connect/\<ip\>/\<guid\>/\<nick\>
@@ -33,29 +73,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 ### Auth 1.2.1 - Connection check extension ###
 * Your master-server may also respond with *bm to indicate that the client is muted and shall not be allowed to use the text chat)
 * \*bm is an extension of \*a, which means that everything else should overrule *bm, except for *a, assuming that *bw bypasses the muting
-### Auth 2.0 - Authority Authentication ###
-* Always return *f to ignore this feature!
-* /a2r/\<port\>/\<id\>/\<user\>
-    * request an auth for a specific user key
-    * *f if auth request is disallowed, or no user match
-    * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
-* /a2v/\<port\>/\<id\>/\<answer\>
-    * verify the answer to an auth request
-    * \<answer\> should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "!" + \<nonce\> as a string) }
-    * *f if an error occurs
-    * *d if authentication does not match (will disconnect client)
-    * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
 
-## Optional (recommendations) ##
-* /json
-    * a json response, PHP can send this
-	* example: \[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}\]
-* /bans
-    * page listing bans, or something to do with bans
-* /admin or /panel
-    * an admin panel is highly recommended, for both admins and deban users!
-
-### Deprecated (probably don't want to use) ###
 #### Auth 1.1 ####
 * If wanted, you can make /auth/(\[0-9\]+) return *f$1 to support old servers
 * /auth/\<id\>
