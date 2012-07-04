@@ -5,7 +5,8 @@ Due to some privacy sensitive data (such as admin passwords), the master-server 
 You should use URL rewrites (such as .htaccess/apache ones)
 
 ## Mandatory - it just isn't a master-server without these ##
-* /cube/(update|list|version)
+* /cube/(update|list)/:client_definitions
+* /cube/(list|version)
 	* Provide the below, but
 		* If update, do not send current_version
 		* If list, send as is
