@@ -14,8 +14,9 @@ You should use URL rewrites (such as .htaccess/apache ones)
 		* If version, do not send server IPs
 	* masterserver_flags \<flags\>
 		* OR each flag together
-		* 1 - IP Banned
-		* 2 - Muted
+		* 1 - IP Whitelisted (only 1 of these 3, group A)
+		* 2 - IP Banned (only 1 of these 3, group A)
+		* 4 - Muted (only 1 of these 3, group A)
 	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
 		* if unsure, use "current_version 1 1"
 	* Servers, each line is:
