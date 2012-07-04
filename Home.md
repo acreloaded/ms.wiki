@@ -30,6 +30,7 @@ You should use URL rewrites (such as .htaccess/apache ones)
 	* your response must be as follows:
 		* *bw - whitelisted IP
 		* *bi - blacklisted IP, but also not whitelisted
+		* *bm - muted and not allowed to speak
 		* ***a - no matches, usual response**
 
 ### Auth 2.0 - Authority Authentication ###
