@@ -5,17 +5,18 @@ Due to some privacy sensitive data (such as admin passwords), the master-server 
 You should use URL rewrites (such as .htaccess/apache ones)
 
 ## Mandatory - it just isn't a master-server without these ##
-* /cube/(update|list)/:client_definitions
-* /cube/(list|version)
+* /cube/:method/:client_definitions | :method = (update|list)
+* /cube/:method | :method = (list|version)
+* /cube - implied :method as (update), requested by the clients, must comply with:
 	* Provide the below, but
 		* If update, do not send current_version
 		* If list, send as is
 		* If version, do not send server IPs
-* /cube - requested by the clients, must comply with:
 	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
-	* if unsure, use "current_version 1 1"
-	* addserver \<ip\> \<port\>
-	* \<port\> can be omitted if it is the default port
+		* if unsure, use "current_version 1 1"
+	* Servers, each line is:
+		* addserver \<ip\> \<port\>
+		* \<port\> can be omitted if it is the default port
 * /reg(ister)/:proto/:port
     * perform an optional socket check
 	* a human-readable reponse that does not start with the control character "*" should be returned
