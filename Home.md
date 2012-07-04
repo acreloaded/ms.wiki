@@ -12,6 +12,10 @@ You should use URL rewrites (such as .htaccess/apache ones)
 		* If update, do not send current_version
 		* If list, send as is
 		* If version, do not send server IPs
+	* masterserver_flags \<flags\>
+		* OR each flag together
+		* 1 - IP Banned
+		* 2 - Muted
 	* current_version \<AC_VERSION\> \<PROTOCOL_VERSION\>
 		* if unsure, use "current_version 1 1"
 	* Servers, each line is:
