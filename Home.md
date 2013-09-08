@@ -47,7 +47,7 @@ By nature, the GUIDs are untrustable.
     * :answer should match { sha1( \<user ID\> + ":" + (pre-shared key) + "!" + \<nonce\>) }
     * *f if an error occurs (auth is disabled, server is not registered, cannot find request ID for server, etc.)
     * *d if authentication does not match (will previously disconnect client, but not anymore)
-    * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char" that describes the allowed privilege (0 for deban, 1+ for privilege) and \<name\> is the forum username
+    * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char" that describes the allowed privilege (x for name only, 0 for deban, 1+ for privilege) and \<name\> is the forum username
 
 # Old AssaultCube Reloaded Master-Server Specs #
 This is no longer accurate!
