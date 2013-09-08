@@ -1,5 +1,5 @@
 # AssaultCube Reloaded Master-Server Specs #
-This project is now a MyBB plugin, for version 1.2. You may download it, or view the protocol:
+This project, at version 1.2, is now a MyBB plugin. You may download it, or view the protocol:
 By nature, the GUIDs are untrustable.
 
 * /cube/:method/:client_definitions/:guid
