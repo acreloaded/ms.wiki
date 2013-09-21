@@ -33,7 +33,7 @@ By nature, the GUIDs are untrustable.
 	* :user is the client's reported forum user ID
 	* if both :id and :user are present, and an auth is supported, output:
 		* *f if auth is disabled, or the user ID is invalid
-		* *c\<nonce\> with a random \[or psuedorandom\] alphanumeric string (up to 128 characters) to challenge the client
+		* *c\<nonce\> with a random alphanumeric string (up to 128 characters) to challenge the client. The nonce MUST include a timestamp for security reasons.
 		* a line feed character, followed by the regular response
 	* your response must be as follows:
 		* *bw - whitelisted IP
