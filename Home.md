@@ -5,7 +5,7 @@ By nature, the GUIDs are untrustable.
 * /cube/:method/:client_definitions/:guid
 * /cube/:method
 * /cube - imply :method as list
-	* INTENT: provide the cube-compatible server list
+	* INTENT: retrieve a cube-compatible server list
 	* :method = (update|list|version)
 	* :client_definitions is an unsigned 8-bit integer that describes the environment of the system
 	* :guid is a numeric identifier (probably an unsigned 32-bit integer) of the system
@@ -14,8 +14,8 @@ By nature, the GUIDs are untrustable.
 		* 1 - IP Whitelisted (only 1 of these 3, group A)
 		* 2 - IP Banned (only 1 of these 3, group A)
 		* 4 - Muted (only 1 of these 3, group A)
-	* Send "current_version \[version\]" unless :method = update
-	* Send server IPs ("connect \[ip\] \[port\] \[weight\]") unless :method = list
+	* Send "current_version \[version\]" unless :method = list
+	* Send server IPs ("connect \[ip\] \[port\] \[weight\]") unless :method = version
 * /reg/:proto/:port/:guid
 	* INTENT: register a server
 	* :proto is the protocol version of the server and is an unsigned 32-bit integer
