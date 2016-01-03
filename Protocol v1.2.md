@@ -1,5 +1,3 @@
-# Protocol v1.2
-
 By nature, the GUIDs are untrustable.
 
 * `/cube/:method/:client_definitions/:guid`

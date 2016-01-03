@@ -1,10 +1,10 @@
-# Old AssaultCube Reloaded Master-Server Specs
-This is no longer accurate!
+WARNING: This is no longer accurate!
 
 Thank you for your interest in the AssaultCube Reloaded Master-Server.
-Due to some privacy sensitive data (such as admin passwords), the master-server source code is not available to be maintained. Instead, some former samples, and specifications are available.
+Because of some sensitive data (such as admin passwords), the master-server source code was unavailable.
+Instead, some old samples (in the repo), and specifications (here) are available.
 
-You should use URL rewrites (such as .htaccess/apache ones)
+You must use URL rewrites, like .htaccess/apache ones.
 
 ## Mandatory - it just isn't a master-server without these
 * /cube/:method/:client_definitions/:guid | :method = (update|list)
