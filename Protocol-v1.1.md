@@ -1,9 +1,8 @@
 ## Warning: Obsolescence
-This specification has been superseded with v1.2.
+This specification has been superseded by v1.2.
 
 # Specification
-Thank you for your interest in the AssaultCube Reloaded Master-Server.  
-Because of some sensitive data (such as admin passwords), the master-server source code was unavailable.  
+Thank you for your interest in the AssaultCube Reloaded Master-Server. Because of some sensitive data (such as admin passwords), the master-server source code was unavailable.  
 Instead, some old samples (in the repo), and specifications (here) are available.
 
 You must use URL rewrites, like .htaccess/apache ones.
@@ -14,7 +13,7 @@ You must use URL rewrites, like .htaccess/apache ones.
 * /cube/:method/:client_definitions/:guid | :method = (update|list)
 * /cube/:method | :method = (list|version)
 * /cube - implied :method as (update), requested by the clients, must comply with:
-	* Provide the below, but
+	* Provide the below, but for :method
 		* If update, do not send current_version
 		* If list, send as is
 		* If version, do not send server IPs
@@ -27,7 +26,7 @@ You must use URL rewrites, like .htaccess/apache ones.
 		* if unsure, use "current_version 1 1"
 	* Servers, each line is:
 		* addserver \<ip\> \<port\>
-		* \<port\> can be omitted if it is the default port
+		* \<port\> can be omitted if it is the default port (28770)
 * /reg(ister)/:proto/:port/:guid
     * perform an optional socket check
 	* a human-readable response that does not start with the control character "*" should be returned
@@ -45,10 +44,10 @@ This is **partially optional, yet desirable**.
 		* *bw - whitelisted IP
 		* *bi - blacklisted IP, but also not whitelisted
 		* *bm - muted and not allowed to speak
-		* ***a - no matches, usual response**
+		* ** *a - no matches, usual response**
 
 ### Auth 2.0 - Authority Authentication
-* Always return *f to ignore this feature!
+* To ignore this feature, simply always return *f!
 * /a2r/:port/:id/:user
     * request an auth for a specific user key
     * *f if auth request is disallowed, or no user match
@@ -62,8 +61,8 @@ This is **partially optional, yet desirable**.
 
 ## Optional (recommendations)
 * /json
-    * a json response, PHP can send this
-	* example: \[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}\]
+    * a json response, which PHP can easily send with json_encode
+	* example: ```[{"server":"localhost","port":"28770","ip":"0.0.0.0","ipd":"0"},{"server":"localhost2","port":"28770","ip":"0.0.0.2","ipd":"2"}]```
 * /bans
     * page listing bans, or something to do with bans
 * /admin or /panel
@@ -99,4 +98,4 @@ This is **partially optional, yet desirable**.
 	* the \<answer\> should match { sha1( (\<nonce\> as a string) + ":" + (the pre-shared key)) } as a 40-char hexadecimal string
 	* *f\<id\> if processing somehow failed
 	* *d\<id\> if the authentication does not match
-	* *s\<id\>|\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char", and name is a string at least one "char"
+	* *s\<id\>|\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char", and name is a string of at least one "char"

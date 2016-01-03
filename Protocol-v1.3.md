@@ -4,7 +4,7 @@ WARNING: This protocol specification is still a draft!
 # Changelog
 Compared to v1.2, changes include
 * IPv6 support
-* Shorter endpoint names for to save bandwidth
+* shorter endpoint names for to save bandwidth
 
 # Specification
 The master-server provides a HTTP API for clients and servers.
@@ -13,31 +13,31 @@ Every endpoint uses the GET method, which clearly does not follow REST principle
 The specification is presented as a list of GET endpoints with GET parameters and response lines separated by line feed (LF) characters, which are mandatory unless otherwise stated.
 
 * `/c` client cube-compatible file
-  * parameters (all *optional*)
-    * `v` include to omit version number
-    * `l` include to omit server list
-    * `build_defs` (uint8) describing the client's build environment according to its ACR implementation
-    * `guid32` a 32-bit unsigned integer (*deprecated*)
+  * parameters (all **optional**)
+    * `v` include to omit version number (presence)
+    * `l` include to omit server list (presence)
+    * `build_defs` description of client build environment according to its ACR protocol implementation (uint8)
+    * `guid32` (uint32, **deprecated**)
   * response lines
     * `masterserver_flags [flags]`
-      * `flags` (uint16) is the OR result of:
-        * Group A (bit 0-1)
-          * 0 - client IP not listed
-          * 1 - Whitelisted IP
-          * 2 - Blacklisted IP: Banned
-          * 3 - Blacklisted IP: Muted
+      * `flags` (uint16) is the OR result of
+        * Group A (bits 0-1): IP status
+          * 0 - Unlisted
+          * 1 - Whitelisted
+          * 2 - Blacklisted: Banned
+          * 3 - Blacklisted: Muted
         * Group B (bits 2-7)
           * 0 - these bits are reserved (flags & 0xFC must be 0)
-    * `current_version [version]` with the ACR latest version number (uint32, unless `v` is sent)
+    * `current_version [version]` with the ACR latest version number, or 1 if unknown (uint32, unless `v` is sent)
     * `addserver [ip] [port] [weight]` multiple times (unless `l` is sent)
-      * `ip` IPv4 (dotted-decimal format in RFC 1123) or IPv6 (RFC 4291) address (string)
-      * `port` UDP port number &ne; 65535 (uint16, *optional*, default 28770)
-      * `weight` (int32, *optional*, default 0)
+      * `[ip]` IPv4 (dotted-decimal format in RFC 1123) or IPv6 (RFC 4291) address (string)
+      * `[port]` UDP port number &ne; 65535 (uint16, **optional**, default 28770)
+      * `[weight]` (int32, **optional**, default 0)
 * `/r` - server register
   * parameters
-    * `p` server port number (*optional*, default 28770)
+    * `p` server port number (**optional**, default 28770)
     * `v` protocol version number (uint32)
-    * `guid32` a 32-bit unsigned integer (*deprecated*)
+    * `guid32` a 32-bit unsigned integer (**deprecated**)
   * response line
     * a socket check should (this is not required) be performed:
       1. Send 1 non-NULL byte
@@ -45,11 +45,11 @@ The specification is presented as a list of GET endpoints with GET parameters an
     * a human-readable response not starting with the control character `*` must be returned
 * `/a` server connect auth check
   * parameters
-    * `p` server port number (uint16, *optional*, default 28770)
+    * `p` server port number (uint16, **optional**, default 28770)
     * `a` client IPv6 address
       * a.b.c.d (IPv4) is mapped to ::ffff:a.b.c.d first.  
         Example: 192.0.2.127 is mapped to ::ffff:c000:027f = 0000:0000:0000:0000:0000:ffff:c000:027f
-    * optional, but if one is present, both must be
+    * optional, ignored unless both are present
       * `i` request ID for state (uint32)
       * `u` user ID (string)
   * response lines
@@ -68,16 +68,23 @@ The specification is presented as a list of GET endpoints with GET parameters an
 a line feed character, followed by the regular response
 * `/v` server verify auth
   * parameters
-    * `p` server port number (uint16, *optional*, default 28770)
+    * `p` server port number (uint16, **optional**, default 28770)
     * `i` request ID for state (uint32)
-    * `a` (char[40])
+    * `a` hex-encoded 160-bit digest (char[40])
+      * expected response: HMAC (RFC 2104) result with
+        * hashing algorithm: SHA1 *TODO: use SHA256 instead before finalizing draft?*
+        * message data: concatenation of
+          * user ID *FIXME: Is this unnecessary? Does it make the buffer variable-length when it does not have to be?*
+          * challenge in raw binary format
+        * key: pre-shared key between the client and master-server
   * response line
     * result of auth: one of
       * `*f` if an error occurs, possibly because of
         * disabled auth
         * unregistered server
         * invalid request ID
-      * `*d` if authentication does not match (will previously disconnect client, but not anymore)
+      * `*d` if authentication does not match
+        * The server would previously disconnect the client, but not anymore.
       * `*s[priv][name]` if auth succeeded
         * `[priv]` client privilege (char)
           * `x` for name verification only

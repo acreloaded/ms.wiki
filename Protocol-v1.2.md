@@ -1,5 +1,5 @@
 ## Notice: Deprecation
-This specification will been superseded with v1.3, which is currently still a draft.
+This specification will been superseded by v1.3, which is currently still a draft.
 
 # Specification
 By nature, the GUIDs are untrustable.
@@ -34,7 +34,7 @@ By nature, the GUIDs are untrustable.
 	* `:guid` is the reported decimal GUID (probably an unsigned 32-bit integer) of the connecting client
 	* `:id` is the auth ID number (so that the server may track it)
 	* `:user` is the client's reported forum user ID
-	* if both `:id` and `:user` are present, and an auth is supported, output:
+	* if both `:id` and `:user` are present, output:
 		* `*f` if auth is disabled, or the user ID is invalid
 		* `*c[nonce]` with a random alphanumeric string (up to 128 characters) to challenge the client, which MUST include a timestamp for security reasons.
 		* a line feed character, followed by the regular response
