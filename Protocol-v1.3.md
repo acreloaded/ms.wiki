@@ -1,9 +1,12 @@
+## Warning
 WARNING: This protocol specification is still a draft!
 
-Changes compared to v1.2:
+# Changelog
+Compared to v1.2, changes include
 * IPv6 support
 * Shorter endpoint names for to save bandwidth
 
+# Specification
 The master-server provides a HTTP API for clients and servers.
 Every endpoint uses the GET method, which clearly does not follow REST principles.
 
@@ -11,8 +14,8 @@ The specification is presented as a list of GET endpoints with GET parameters an
 
 * `/c` client cube-compatible file
   * parameters (all *optional*)
-    * `v` omit version number
-    * `l` omit server list
+    * `v` include to omit version number
+    * `l` include to omit server list
     * `build_defs` (uint8) describing the client's build environment according to its ACR implementation
     * `guid32` a 32-bit unsigned integer (*deprecated*)
   * response lines

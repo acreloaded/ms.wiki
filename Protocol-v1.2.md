@@ -1,3 +1,7 @@
+## Notice: Deprecation
+This specification will been superseded with v1.3, which is currently still a draft.
+
+# Specification
 By nature, the GUIDs are untrustable.
 
 * `/cube/:method/:client_definitions/:guid`

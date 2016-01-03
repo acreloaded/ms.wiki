@@ -1,12 +1,16 @@
-WARNING: This is no longer accurate!
+## Warning: Obsolescence
+This specification has been superseded with v1.2.
 
-Thank you for your interest in the AssaultCube Reloaded Master-Server.
-Because of some sensitive data (such as admin passwords), the master-server source code was unavailable.
+# Specification
+Thank you for your interest in the AssaultCube Reloaded Master-Server.  
+Because of some sensitive data (such as admin passwords), the master-server source code was unavailable.  
 Instead, some old samples (in the repo), and specifications (here) are available.
 
 You must use URL rewrites, like .htaccess/apache ones.
 
-## Mandatory - it just isn't a master-server without these
+## Mandatory
+**It just isn't a master-server without these.**
+
 * /cube/:method/:client_definitions/:guid | :method = (update|list)
 * /cube/:method | :method = (list|version)
 * /cube - implied :method as (update), requested by the clients, must comply with:
@@ -26,9 +30,10 @@ You must use URL rewrites, like .htaccess/apache ones.
 		* \<port\> can be omitted if it is the default port
 * /reg(ister)/:proto/:port/:guid
     * perform an optional socket check
-	* a human-readable reponse that does not start with the control character "*" should be returned
+	* a human-readable response that does not start with the control character "*" should be returned
 
-## Auth (partially optional, yet desirable)
+## Auth
+This is **partially optional, yet desirable**.
 * Auth responses no longer have to return ids
 
 ### Auth 1.2.2 - Connection checks
@@ -50,7 +55,7 @@ You must use URL rewrites, like .htaccess/apache ones.
     * *c\<nonce\> to use a random \[or psuedorandom number\] for improved security
 * /a2v/:port/:id/:answer
     * verify the answer to an auth request
-    * :answer should match { sha1( \<user\> + ":" + (preshared-key/PSK) + "!" + \<nonce\> as a string) }
+    * :answer should match { sha1( \<user\> + ":" + (pre-sharedkey/PSK) + "!" + \<nonce\> as a string) }
     * *f if an error occurs
     * *d if authentication does not match (will disconnect client)
     * *s\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char"
@@ -91,7 +96,7 @@ You must use URL rewrites, like .htaccess/apache ones.
 	* *f\<id\> if the auth request cannot be allowed
 	* *c\<id\>|\<nonce\> the nonce to send back to the client
 * /auth/\<id\>/\<answer\>
-	* the \<answer\> should match { sha1( (\<nonce\> as a string) + ":" + (the preshared-key)) } as a 40-char hexadecimal string
+	* the \<answer\> should match { sha1( (\<nonce\> as a string) + ":" + (the pre-shared key)) } as a 40-char hexadecimal string
 	* *f\<id\> if processing somehow failed
 	* *d\<id\> if the authentication does not match
 	* *s\<id\>|\<priv\>\<name\> - auth succeeded where \<priv\> is only one "char", and name is a string at least one "char"
