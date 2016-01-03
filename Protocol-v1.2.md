@@ -14,7 +14,7 @@ By nature, the GUIDs are untrustable.
 			* 2 - IP Banned (Blacklisted)
 			* 4 - Muted
 	* Send `current_version [version]` if `:method` &ne; "`list`"
-	* Send server IPs (`connect [ip] [port] [weight]`) if `:method` &ne; "`version`"
+	* Send server IPs (`addserver [ip] [port] [weight]`) if `:method` &ne; "`version`"
 * `/reg/:proto/:port/:guid`
 	* **INTENT**: register a server
 	* `:proto` is the protocol version of the server and is an unsigned 32-bit integer
