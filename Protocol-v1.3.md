@@ -10,7 +10,7 @@ Compared to v1.2, changes include
 The master-server provides a HTTP API for clients and servers.
 Every endpoint uses the GET method, which clearly does not follow REST principles.
 
-The specification is presented as a list of GET endpoints with GET parameters and response lines, which are mandatory unless otherwise stated.
+The specification is presented as a list of GET endpoints with GET parameters and response lines separated by line feed (LF) characters, which are mandatory unless otherwise stated.
 
 * `/c` client cube-compatible file
   * parameters (all *optional*)
@@ -30,7 +30,7 @@ The specification is presented as a list of GET endpoints with GET parameters an
           * 0 - these bits are reserved (flags & 0xFC must be 0)
     * `current_version [version]` with the ACR latest version number (uint32, unless `v` is sent)
     * `addserver [ip] [port] [weight]` multiple times (unless `l` is sent)
-      * `ip` RFC-compliant IPv4 or IPv6 address (string)
+      * `ip` IPv4 (dotted-decimal format in RFC 1123) or IPv6 (RFC 4291) address (string)
       * `port` UDP port number &ne; 65535 (uint16, *optional*, default 28770)
       * `weight` (int32, *optional*, default 0)
 * `/r` - server register
@@ -44,6 +44,45 @@ The specification is presented as a list of GET endpoints with GET parameters an
       2. Receive at least 1 byte back
     * a human-readable response not starting with the control character `*` must be returned
 * `/a` server connect auth check
-  * TBA
+  * parameters
+    * `p` server port number (uint16, *optional*, default 28770)
+    * `a` client IPv6 address
+      * a.b.c.d (IPv4) is mapped to ::ffff:a.b.c.d first.  
+        Example: 192.0.2.127 is mapped to ::ffff:c000:027f = 0000:0000:0000:0000:0000:ffff:c000:027f
+    * optional, but if one is present, both must be
+      * `i` request ID for state (uint32)
+      * `u` user ID (string)
+  * response lines
+    * If the `i`/`u` pair is sent, one of
+      * `*f` if an error occurs, possibly because of
+        * disabled auth
+        * unregistered server
+        * invalid user ID (not found)
+      * `*c[nonce]` with
+        * `[nonce]` lowercase hex-encoded cryptography-grade 1024-bit random challenge (char[256])
+    * IP lookup result: one of
+      * `*bw` - whitelisted IP
+      * `*bi` - blacklisted IP, but also not whitelisted
+      * `*bm` - muted and not allowed to speak or use /kick or /ban
+      * **`*a` - no matches, usual response**
+a line feed character, followed by the regular response
 * `/v` server verify auth
-  * TBA
+  * parameters
+    * `p` server port number (uint16, *optional*, default 28770)
+    * `i` request ID for state (uint32)
+    * `a` (char[40])
+  * response line
+    * result of auth: one of
+      * `*f` if an error occurs, possibly because of
+        * disabled auth
+        * unregistered server
+        * invalid request ID
+      * `*d` if authentication does not match (will previously disconnect client, but not anymore)
+      * `*s[priv][name]` if auth succeeded
+        * `[priv]` client privilege (char)
+          * `x` for name verification only
+          * `0` deban
+          * `1` master
+          * `2` admin
+          * `3` owner/highest
+        * `[name]` is the full username (string)
