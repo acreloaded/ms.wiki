@@ -80,6 +80,7 @@ You must use URL rewrites, like .htaccess/apache ones.
 		* *bn - the nickname is not permitted
 		* ***a - no matches, usual response**
 		* *bw - the nickname is whitelisted
+
 ### Auth 1.2.1 - Connection check extension
 * Your master-server may also respond with *bm to indicate that the client is muted and shall not be allowed to use the text chat)
 * \*bm is an extension of \*a, which means that everything else should overrule *bm, except for *a, assuming that *bw bypasses the muting
