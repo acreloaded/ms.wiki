@@ -1,5 +1,5 @@
 ## Notice: Deprecation
-This specification will been superseded by v1.3, which is currently still a draft.
+This specification will be superseded by v1.3, which is currently still a draft.
 
 # Specification
 By nature, the GUIDs are untrustable.

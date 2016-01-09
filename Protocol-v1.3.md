@@ -4,7 +4,7 @@ WARNING: This protocol specification is still a draft!
 # Changelog
 Compared to v1.2, changes include
 * IPv6 support
-* shorter endpoint names for to save bandwidth
+* shorter endpoint names to save bandwidth
 
 # Specification
 The master-server provides a HTTP API for clients and servers.
@@ -14,10 +14,8 @@ The specification is presented as a list of GET endpoints with GET parameters an
 
 * `/c` client cube-compatible file
   * parameters (all **optional**)
-    * `v` include to omit version number (presence)
-    * `l` include to omit server list (presence)
     * `build_defs` description of client build environment according to its ACR protocol implementation (uint8)
-    * `guid32` (uint32, **deprecated**)
+    * `guid32` client GUID (uint32, **deprecated**)
   * response lines
     * `masterserver_flags [flags]`
       * `flags` (uint16) is the OR result of
@@ -28,8 +26,8 @@ The specification is presented as a list of GET endpoints with GET parameters an
           * 3 - Blacklisted: Muted
         * Group B (bits 2-7)
           * 0 - these bits are reserved (flags & 0xFC must be 0)
-    * `current_version [version]` with the ACR latest version number, or 1 if unknown (uint32, unless `v` is sent)
-    * `addserver [ip] [port] [weight]` multiple times (unless `l` is sent)
+    * `current_version [version]` with the ACR latest version number, or 1 if unknown (uint32)
+    * `addserver [ip] [port] [weight]` multiple times
       * `[ip]` IPv4 (dotted-decimal format in RFC 1123) or IPv6 (RFC 4291) address (string)
       * `[port]` UDP port number &ne; 65535 (uint16, **optional**, default 28770)
       * `[weight]` (int32, **optional**, default 0)
@@ -37,11 +35,12 @@ The specification is presented as a list of GET endpoints with GET parameters an
   * parameters
     * `p` server port number (**optional**, default 28770)
     * `v` protocol version number (uint32)
-    * `guid32` a 32-bit unsigned integer (**deprecated**)
+    * `guid32` server GUID (uint32, **deprecated**)
   * response line
     * a socket check should (this is not required) be performed:
-      1. Send 1 non-NULL byte
-      2. Receive at least 1 byte back
+      1. Connect through UDP to port `p`+1 (one port higher than the server port)
+      2. Send 1 non-NULL byte
+      3. Receive at least 1 byte back
     * a human-readable response not starting with the control character `*` must be returned
 * `/a` server connect auth check
   * parameters
@@ -49,6 +48,7 @@ The specification is presented as a list of GET endpoints with GET parameters an
     * `a` client IPv6 address
       * a.b.c.d (IPv4) is mapped to ::ffff:a.b.c.d first.  
         Example: 192.0.2.127 is mapped to ::ffff:c000:027f = 0000:0000:0000:0000:0000:ffff:c000:027f
+    * `guid32` client GUID (uint32, **deprecated**)
     * optional, ignored unless both are present
       * `i` request ID for state (uint32)
       * `u` user ID (string)
