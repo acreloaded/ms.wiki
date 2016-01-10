@@ -10,7 +10,7 @@ Compared to v1.2, changes include
 The master-server provides a HTTP API for clients and servers.
 Every endpoint uses the GET method, which clearly does not follow REST principles.
 
-The specification is presented as a list of GET endpoints with GET parameters and response lines separated by line feed (LF) characters, which are mandatory unless otherwise stated.
+The specification is presented as a list of GET endpoints with GET parameters and response lines separated by line feed (LF) characters. All lines are mandatory unless otherwise stated.
 
 * `/c` client cube-compatible file
   * parameters (all **optional**)
@@ -26,7 +26,7 @@ The specification is presented as a list of GET endpoints with GET parameters an
           * 3 - Blacklisted: Muted
         * Group B (bits 2-7)
           * 0 - these bits are reserved (flags & 0xFC must be 0)
-    * `current_version [version]` with the ACR latest version number, or 1 if unknown (uint32)
+    * `current_version [version] [protocol]` with the ACR latest game and protocol version numbers (uint32, uint32, **optional**)
     * `addserver [ip] [port] [weight]` multiple times
       * `[ip]` IPv4 (dotted-decimal format in RFC 1123) or IPv6 (RFC 4291) address (string)
       * `[port]` UDP port number &ne; 65535 (uint16, **optional**, default 28770)
@@ -37,7 +37,7 @@ The specification is presented as a list of GET endpoints with GET parameters an
     * `v` protocol version number (uint32)
     * `guid32` server GUID (uint32, **deprecated**)
   * response line
-    * a socket check should (this is not required) be performed:
+    * a socket check should be performed (but is not required):
       1. Connect through UDP to port `p`+1 (one port higher than the server port)
       2. Send 1 non-NULL byte
       3. Receive at least 1 byte back
