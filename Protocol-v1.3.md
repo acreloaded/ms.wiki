@@ -70,12 +70,13 @@ a line feed character, followed by the regular response
   * parameters
     * `p` server port number (uint16, **optional**, default 28770)
     * `i` request ID for state (uint32)
-    * `a` hex-encoded 160-bit digest (char[40])
+    * `c` client nonce in lowercase hex (char[96])
+    * `a` lowercase hex-encoded 256-bit digest (char[64])
       * expected response: HMAC (RFC 2104) result with
-        * hashing algorithm: SHA1 *TODO: use SHA256 instead before finalizing draft?*
-        * message data: concatenation of
-          * user ID *FIXME: Is this unnecessary? Does it make the buffer variable-length when it does not have to be?*
-          * challenge in raw binary format
+        * hashing algorithm: SHA256
+        * message data: (byte[176] = 1408 bits) concatenation of these in raw binary format:
+          * client nonce (byte[48] = 384 bits)
+          * master-server challenge (byte[128] = 1024 bits)
         * key: pre-shared key between the client and master-server
   * response line
     * result of auth: one of
