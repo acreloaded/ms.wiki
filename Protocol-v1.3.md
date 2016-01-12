@@ -1,5 +1,5 @@
-## Warning
-WARNING: This protocol specification is still a draft!
+## Current
+This protocol specification is the latest!
 
 # Changelog
 Compared to v1.2, changes include
