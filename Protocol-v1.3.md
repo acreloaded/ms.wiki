@@ -33,8 +33,9 @@ The specification is presented as a list of GET endpoints with GET parameters an
       * `[weight]` (int32, **optional**, default 0)
 * `/r` - server register
   * parameters
-    * `p` server port number (**optional**, default 28770)
+    * `p` server port number (uint32, **optional**, default 28770)
     * `v` protocol version number (uint32)
+    * `g` game version number (uint32, **optional**)
     * `guid32` server GUID (uint32, **deprecated**)
   * response line
     * a socket check should be performed (but is not required):
